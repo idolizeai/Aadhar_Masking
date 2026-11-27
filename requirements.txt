@@ -1,0 +1,6 @@
+azure-core
+azure-ai-formrecognizer
+PyMuPDF
+opencv-python
+numpy
+pillow

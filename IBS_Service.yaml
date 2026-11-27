@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: document-masking-v3
+spec:
+  selector:
+    app: document-masking-v3
+  type: LoadBalancer 
+  ports:
+  - protocol: TCP
+    port: 443
+    targetPort: 443

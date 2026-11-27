@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-ingress
+  namespace: my-namespace
+  annotations:
+    nginx.ingress.kubernetes.io/whitelist-source-range: "47.247.154.26/32"
+    kubernetes.io/ingress.class: "nginx"
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /aadhaarmaskws/aadhaarmask/maskapi
+        pathType: Prefix
+        backend:
+          service:
+            name: aadhar-masked-v4
+            port:
+              number: 3000

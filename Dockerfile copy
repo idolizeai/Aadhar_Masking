@@ -1,0 +1,40 @@
+# Use an official Node.js runtime as a parent image
+FROM node:16
+
+# Set the working directory
+WORKDIR /src/app
+
+# Install app dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy the rest of the application
+COPY . .
+
+# Install Python and necessary libraries
+RUN apt-get update && \
+    apt-get install -y python3 python3-pip python3-venv cmake libglib2.0-0 libsm6 libxrender1 libxext6 \
+    build-essential libgl1-mesa-glx
+
+# Create and activate a Python virtual environment
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Upgrade pip and setuptools to the latest version
+RUN pip install --upgrade pip setuptools
+
+# Install numpy separately first to avoid dependency conflicts
+RUN pip install --no-cache-dir numpy
+
+# Install remaining Python packages in the virtual environment
+RUN pip install --no-cache-dir opencv-python-headless azure-core azure-ai-formrecognizer indic_transliteration
+
+# Install numpy separately first to avoid dependency conflicts
+RUN pip install --no-cache-dir PyMuPDF==1.24.4
+
+
+# Expose the port the app runs on
+EXPOSE 443
+# Run the web service on container startup.
+CMD ["node", "src/app.js"]
+

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: aadhar-masked-v4
+spec:
+  selector:
+    app: aadhar-masked-v4
+  type: LoadBalancer 
+  ports:
+  - protocol: TCP
+    port: 443
+    targetPort: 443

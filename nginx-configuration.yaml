@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-configuration
+  namespace: my-namespace
+data:
+  enable-underscores-in-headers: "true"
+  use-forwarded-headers: "true"
+  whitelist-source-range: "47.247.154.26"

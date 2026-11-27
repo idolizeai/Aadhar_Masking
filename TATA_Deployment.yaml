@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aadhar-masked-v4
+  labels:
+    app: aadhar-masked-v4
+spec:
+  replicas: 80
+  selector:
+    matchLabels:
+      app: aadhar-masked-v4
+  template:
+    metadata:
+      labels:
+        app: aadhar-masked-v4
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+      - name: aadhar-masked-v4
+        image: tclaksautomationreg.azurecr.io/aadhar-masked-v4:v19    #v16
+        ports:
+        - containerPort: 443
+        volumeMounts:
+        - name: tls-secret
+          mountPath: /etc/tls
+          readOnly: true
+      imagePullSecrets:
+      - name: acr-secret
+      volumes:
+      - name: tls-secret
+        secret:
+          secretName: tclkycmasking-tlss
+          items:
+            - key: tls.crt
+              path: tls.crt
+            - key: tls.key
+              path: tls.key

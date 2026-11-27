@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aadhar-masked-v4
+  labels:
+    app: aadhar-masked-v4
+spec:
+  replicas: 10  # Initial replica count, controlled by HPA
+  selector:
+    matchLabels:
+      app: aadhar-masked-v4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 2    # Allow 2 extra pods during rolloutde
+      maxUnavailable: 1 # Only 1 pod unavailable during rollout
+  template:
+    metadata:
+      labels:
+        app: aadhar-masked-v4
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: aadhar-masked-v4
+        image: tclaksautomationreg.azurecr.io/aadhar-masked-v4:v24
+        ports:
+        - containerPort: 443
+        resources:
+          requests:
+            cpu: "500m"   # Reserve 0.5 CPU per pod
+            memory: "512Mi"  # Reserve 512 MiB RAM
+          limits:
+            cpu: "1"      # Max 1 CPU core per pod
+            memory: "1Gi"  # Max 1GiB RAM
+        envFrom:
+        - secretRef:
+            name: aadhar-masked-db-secrets
+        volumeMounts:
+        - name: tls-secret
+          mountPath: /etc/tls
+          readOnly: true
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: ENVIRONMENT
+          value: "production"
+      imagePullSecrets:
+      - name: acr-secret
+      volumes:
+      - name: tls-secret
+        secret:
+          secretName: tclkycmasking-tlss
+          items:
+            - key: tls.crt
+              path: tls.crt
+            - key: tls.key
+              path: tls.key
+      nodeSelector:
+        kubernetes.io/os: linux

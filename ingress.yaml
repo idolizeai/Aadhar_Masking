@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: document-masking-v2-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"  # Redirect HTTP to HTTPS
+spec:
+  rules:
+  - host: kycmasking.idolizesolutions.ai
+    http:
+      paths:
+      - path: /aadhaarmaskws/aadhaarmask/maskapi
+        pathType: Prefix
+        backend:
+          service:
+            name: document-masking-v2
+            port:
+              number: 443

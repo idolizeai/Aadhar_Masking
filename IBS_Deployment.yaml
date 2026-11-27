@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: document-masking-v3
+  labels:
+    app: document-masking-v3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: document-masking-v3
+  template:
+    metadata:
+      labels:
+        app: document-masking-v3
+    spec:
+      containers:
+      - name: document-masking-v3
+        image: ibsmaskingacr.azurecr.io/document-masking-v3:v2
+        ports:
+        - containerPort: 443
+        volumeMounts:
+        - name: tls-secret
+          mountPath: /etc/tls
+          readOnly: true
+      imagePullSecrets:
+      - name: acr-secret
+      volumes:
+      - name: tls-secret
+        secret:
+          secretName: ibsmaskingkyc-tls
+          items:
+            - key: tls.crt
+              path: tls.crt
+            - key: tls.key
+              path: tls.key
